@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Campus.Infrastructure/Campus.Infrastructure.csproj" />
+    <ProjectReference Include="../Campus.Front/Campus.Front.csproj" />
+  </ItemGroup>
+</Project>

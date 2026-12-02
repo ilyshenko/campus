@@ -1,0 +1,13 @@
+<button class="room-card" @onclick="() => OnOpen.InvokeAsync(Room.Id)">
+    <div class="room-card-top"><span class="room-type-icon @Room.Type"><Icon Name="@(Room.Type=="computer"?"monitor":Room.Type=="lab"?"software":"room")" /></span><span class="badge neutral">@Ui.Types[Room.Type]</span></div>
+    <h3>Аудитория @Room.Number</h3><span class="room-location"><Icon Name="pin" /> @Room.Building</span>
+    <div class="room-meta"><span><Icon Name="people" /> @Room.Capacity мест</span><span>@Room.Area.ToString("0.##",CultureInfo.GetCultureInfo("ru-RU")) м²</span></div>
+    <div class="room-card-bottom"><span>@Items.Count ресурсов</span>@if(Bad>0){<span class="small-warning">@Bad в ремонте</span>}else{<span class="small-ok"><Icon Name="check" /> Учтено</span>}</div>
+</button>
+@code {
+    [Parameter,EditorRequired] public RoomView Room { get; set; } = null!;
+    [Parameter,EditorRequired] public InventorySnapshot State { get; set; } = null!;
+    [Parameter] public EventCallback<Guid> OnOpen { get; set; }
+    private List<ResourceView> Items => State.Resources.Where(r=>r.RoomId==Room.Id).ToList();
+    private int Bad => Items.Count(r=>r.Condition=="repair");
+}

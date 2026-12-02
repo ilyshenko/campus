@@ -1,0 +1,9 @@
+<article class="stat-card"><div class="stat-top"><span>@Label</span><span class="stat-icon @Tone"><Icon Name="@IconName" /></span></div><div class="stat-value">@Ui.N(Count)<span>@Unit</span></div><div class="stat-foot">@Foot</div></article>
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public int Count { get; set; }
+    [Parameter] public string Unit { get; set; } = "";
+    [Parameter] public string IconName { get; set; } = "grid";
+    [Parameter] public string Tone { get; set; } = "purple";
+    [Parameter] public string Foot { get; set; } = "";
+}

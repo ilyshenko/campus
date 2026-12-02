@@ -1,0 +1,17 @@
+.DS_Store
+/build/
+/data/
+/data-*/
+/tmp/
+*.db
+*.db-shm
+*.db-wal
+.env
+__pycache__/
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/

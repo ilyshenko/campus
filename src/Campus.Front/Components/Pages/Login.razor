@@ -1,0 +1,33 @@
+@page "/login"
+<PageTitle>Вход · Кампус МТО</PageTitle>
+<main class="login-page">
+    <section class="login-story">
+        <a class="brand" href="/"><Brand /></a>
+        <div class="story-body">
+            <span class="eyebrow">ЦИФРОВАЯ СРЕДА УНИВЕРСИТЕТА</span>
+            <h1>Порядок в ресурсах.<br />Свобода учиться.</h1>
+            <p>Аудитории, оборудование и программы —<br />в одном пространстве для вашей команды.</p>
+            <div class="campus-visual" aria-hidden="true">
+                <div class="visual-grid"></div><div class="visual-building"><span>КОРПУС А</span><div class="windows">@for(int i=0;i<12;i++){<i></i>}</div></div>
+                <div class="visual-card vc-one"><Icon Name="monitor" /><div><b>Всё под контролем</b><span>Оборудование и мебель</span></div><span class="mini-check"><Icon Name="check" /></span></div>
+                <div class="visual-card vc-two"><Icon Name="room" /><div><b>Пространство для знаний</b><span>Паспорт каждой аудитории</span></div></div>
+                <div class="visual-label">КАМПУС / МАТЕРИАЛЬНЫЕ РЕСУРСЫ</div>
+            </div>
+        </div>
+        <span class="story-footer">Модуль материально-технического обеспечения учебного процесса</span>
+    </section>
+    <section class="login-content"><div class="login-box">
+        <span class="login-mark"><Icon Name="shield" /></span><span class="eyebrow muted">РАБОЧЕЕ ПРОСТРАНСТВО</span>
+        <h2>Добро пожаловать</h2><p class="muted">Войдите, чтобы работать с ресурсами кампуса.</p>
+        <form method="post" action="/auth/login" data-enhance="false">
+            <AntiforgeryToken />
+            <label>Роль<select name="role"><option value="admin">Сотрудник МТО · редактирование</option><option value="viewer">Преподаватель · просмотр</option></select></label>
+            <label>Пароль<input name="password" type="password" autocomplete="current-password" required placeholder="Введите пароль" /></label>
+            @if(Error is not null){<p class="form-error" role="alert">Неверный пароль. Проверьте выбранную роль.</p>}
+            <button class="button primary login-submit" type="submit">Войти в систему</button>
+        </form>
+        <div class="demo-access"><b>Доступ для демонстрации</b><div><span>Сотрудник МТО</span><code>admin123</code></div><div><span>Преподаватель</span><code>viewer123</code></div></div>
+        <p class="login-foot">Данные сохраняются на этом компьютере</p>
+    </div></section>
+</main>
+@code { [SupplyParameterFromQuery(Name="error")] public string? Error { get; set; } }

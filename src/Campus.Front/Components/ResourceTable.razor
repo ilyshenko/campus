@@ -1,0 +1,12 @@
+<div class="table-scroll"><table><thead><tr><th>Наименование</th><th>Инвентарный номер</th><th>Аудитория</th><th>Состояние</th><th><span class="sr-only">Открыть</span></th></tr></thead><tbody>
+@foreach(var r in Items){
+    var room=State.Rooms.Find(a=>a.Id==r.RoomId);
+    <tr @key="r.Id"><td><button class="table-resource" @onclick="()=>OnOpen.InvokeAsync(r.Id)"><span class="resource-icon @r.Category"><Icon Name="@(r.Category=="equipment"?"monitor":"chair")" /></span><span><b>@r.Name</b><small>@(r.Category=="equipment"?r.Model:r.Material)</small></span></button></td><td><span class="inventory">@r.Inventory</span></td><td><button class="room-link" @onclick="()=>OnRoom.InvokeAsync(r.RoomId)">@room?.Number<small>@room?.Building</small></button></td><td><span class="badge @Ui.ConditionTone(r.Condition)">@Ui.Conditions[r.Condition]</span></td><td><button class="icon-button" @onclick="()=>OnOpen.InvokeAsync(r.Id)" aria-label="Открыть @r.Name"><Icon Name="chevron" /></button></td></tr>
+}
+</tbody></table>@if(!Items.Any()){<EmptyState Title="Ресурсы не найдены" />}</div>
+@code {
+    [Parameter] public IEnumerable<ResourceView> Items { get; set; } = [];
+    [Parameter,EditorRequired] public InventorySnapshot State { get; set; } = null!;
+    [Parameter] public EventCallback<Guid> OnOpen { get; set; }
+    [Parameter] public EventCallback<Guid> OnRoom { get; set; }
+}
